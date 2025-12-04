@@ -15,5 +15,8 @@ type Todo struct {
 	DueDate     time.Time `json:"due_date"`
 
 	// Foreign key to associate Todo with User
-	UserUUID string `json:"user_uuid" validate:"required"`
+	UserID     string   `gorm:"index" json:"user_id" validate:"required"`
+	User       User     `gorm:"foreignKey:UserID;references:ID"`
+	CategoryID uint     `gorm:"index" json:"category_id,omitempty"`
+	Category   Category `gorm:"foreignKey:CategoryID;references:ID"`
 }
