@@ -1,6 +1,7 @@
 package infra
 
 import (
+	"os"
 	"time"
 	"todo-api/entities"
 
@@ -27,7 +28,7 @@ func JwtClaims(user *entities.User) (string, error) {
 	claims["exp"] = time.Now().Add(24 * time.Hour).Unix()
 	claims["iat"] = time.Now().Unix()
 
-	t, err := token.SignedString([]byte("jwt_secret_key"))
+	t, err := token.SignedString([]byte(os.Getenv("JWT_SECRET")))
 	if err != nil {
 		return "", err
 	}

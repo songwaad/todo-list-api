@@ -1,6 +1,8 @@
 package infra
 
 import (
+	"os"
+
 	jwtware "github.com/gofiber/contrib/jwt"
 
 	"github.com/gofiber/fiber/v2"
@@ -8,7 +10,7 @@ import (
 
 func Protected() fiber.Handler {
 	return jwtware.New(jwtware.Config{
-		SigningKey:   jwtware.SigningKey{Key: []byte("secret")},
+		SigningKey:   jwtware.SigningKey{Key: []byte(os.Getenv("JWT_SECRET"))},
 		ErrorHandler: jwtError,
 		TokenLookup:  "cookie:jwt,header:Authorization:Bearer",
 	})
