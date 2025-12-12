@@ -78,7 +78,8 @@ func GetUser() fiber.Handler {
 		return c.JSON(&fiber.Map{
 			"status": true,
 			"data": fiber.Map{
-				"user_id": claims["user_id"],
+				"user_id":  claims["user_id"],
+				"username": claims["username"],
 			},
 			"error": nil,
 		})
