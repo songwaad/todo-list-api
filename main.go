@@ -8,6 +8,8 @@ import (
 	"todo-api/database"
 	"todo-api/entities"
 	"todo-api/usecases/auth"
+	"todo-api/usecases/category"
+	"todo-api/usecases/todo"
 	"todo-api/usecases/user"
 
 	"github.com/gofiber/fiber/v2"
@@ -50,9 +52,13 @@ func main() {
 	db.AutoMigrate(&entities.Todo{})
 
 	userRepo := user.NewRepo(db)
-	userService := user.NewService(userRepo)
+	categoryRepo := category.NewRepo(db)
+	todoRepo := todo.NewRepo(db)
 
+	userService := user.NewService(userRepo)
 	authService := auth.NewService(userRepo)
+	categoryService := category.NewService(categoryRepo)
+	todoService := todo.NewService(todoRepo)
 
 	app := fiber.New()
 	app.Use(cors.New(
@@ -73,6 +79,8 @@ func main() {
 	api := app.Group("/api")
 	routes.UserRoutes(api, userService)
 	routes.AuthRoutes(api, authService)
+	routes.CategoryRoutes(api, categoryService)
+	routes.TodoRoutes(api, todoService)
 
 	log.Fatal(app.Listen(":8080"))
 
