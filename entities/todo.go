@@ -17,6 +17,6 @@ type Todo struct {
 	// Foreign key to associate Todo with User
 	UserID     string   `gorm:"index" json:"user_id" validate:"required"`
 	User       User     `gorm:"foreignKey:UserID;references:ID"`
-	CategoryID uint     `gorm:"index" json:"category_id,omitempty"`
+	CategoryID *uint    `gorm:"index" json:"category_id,omitempty"`
 	Category   Category `gorm:"foreignKey:CategoryID;references:ID"`
 }
