@@ -12,5 +12,5 @@ func AuthRoutes(app fiber.Router, service auth.Service) {
 	app.Post("/login", handlers.Login(service))
 	app.Post("/logout", handlers.Logout())
 
-	app.Get("/user", infra.Protected(), handlers.GetUser())
+	app.Get("/me", infra.Protected(), handlers.GetUser())
 }
