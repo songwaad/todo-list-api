@@ -70,7 +70,7 @@ func UpdateCategory(service category.Service) fiber.Handler {
 			return err
 		}
 
-		category, err := service.GetCategoryByID(uint(categoryID))
+		category, err := service.UpdateCategory(uint(categoryID), input)
 		if err != nil {
 			c.Status(fiber.StatusNotFound)
 			return c.JSON(presenters.CategoryErrorResponse(err))
